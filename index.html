@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luthier Archimedes — Acoustic Mechanical Logic Puzzle</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Ambient Workshop Backdrop -->
+    <div class="workshop-bg" aria-hidden="true"></div>
+
+    <!-- MAIN MENU SCREEN -->
+    <section id="screen-menu" class="screen active" aria-label="Main Menu">
+      <div class="menu-card brass-frame">
+        <div class="emblem-crest" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="crest-svg">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#c89b4b" stroke-width="3" stroke-dasharray="6 4"/>
+            <circle cx="60" cy="60" r="42" fill="#2c1b10" stroke="#e4b96a" stroke-width="2.5"/>
+            <path d="M40 82 Q60 22 80 82" fill="none" stroke="#e4b96a" stroke-width="3"/>
+            <path d="M44 46 L76 46 M42 58 L78 58 M41 70 L79 70" stroke="#c89b4b" stroke-width="1.8"/>
+            <path d="M54 88 C54 70, 66 70, 66 54 C66 40, 54 40, 54 26" fill="none" stroke="#53c7e8" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="6" fill="#e4b96a"/>
+          </svg>
+        </div>
+        <p class="subtitle-tag">ACOUSTIC WORKSHOP LOGIC PUZZLE</p>
+        <h1 class="game-title">LUTHIER ARCHIMEDES</h1>
+        <p class="menu-tagline">
+          Align rotating soundboard-fret mechanisms, couple brass gear trains, dodge dissonant tension strings, and lift water parcels into the upper cisterns.
+        </p>
+
+        <div class="menu-progress-pill" id="menu-progress-pill">
+          <span>Phases Cleared: <strong id="menu-cleared-count">0 / 20</strong></span>
+          <span class="dot-sep">•</span>
+          <span>Stars: <strong id="menu-stars-count">0 / 60</strong></span>
+          <span class="dot-sep">•</span>
+          <span>Score: <strong id="menu-total-score">0</strong></span>
+        </div>
+
+        <div class="menu-actions">
+          <button id="btn-play-continue" class="btn btn-primary btn-lg">
+            <span class="btn-icon">▶</span>
+            <span id="btn-play-label">Enter Workshop (Phase 1)</span>
+          </button>
+          <button id="btn-open-levels" class="btn btn-brass">
+            <span class="btn-icon">◈</span>
+            <span>20 Workshop Phases</span>
+          </button>
+          <div class="menu-secondary-row">
+            <button id="btn-open-instructions" class="btn btn-wood">
+              <span class="btn-icon">?</span>
+              <span>Workshop Manual</span>
+            </button>
+            <button id="btn-menu-audio" class="btn btn-wood" aria-pressed="false">
+              <span class="btn-icon" id="menu-audio-icon">🔊</span>
+              <span id="menu-audio-label">Sound: On</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL SELECT SCREEN -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection">
+      <div class="panel-container brass-frame">
+        <header class="panel-header">
+          <button id="btn-levels-back" class="btn btn-wood btn-sm">← Main Menu</button>
+          <div class="panel-title-group">
+            <h2>Acoustic Bench Phases</h2>
+            <p class="panel-subtitle">20 Handcrafted Mechanical &amp; Hydraulic Puzzles</p>
+          </div>
+          <div class="panel-header-actions">
+            <button id="btn-unlock-all" class="btn btn-wood btn-sm" title="Unlock all 20 phases for free selection">Unlock All</button>
+          </div>
+        </header>
+
+        <div class="chapters-scroll" id="levels-grid-container">
+          <!-- Populated dynamically by game.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTRUCTIONS SCREEN -->
+    <section id="screen-instructions" class="screen" aria-label="Workshop Manual">
+      <div class="panel-container brass-frame manual-panel">
+        <header class="panel-header">
+          <button id="btn-instructions-back" class="btn btn-wood btn-sm">← Back</button>
+          <div class="panel-title-group">
+            <h2>Luthier's Mechanical Manual</h2>
+            <p class="panel-subtitle">How Soundboards, Gears, Water Parcels &amp; Strings Interact</p>
+          </div>
+          <div></div>
+        </header>
+
+        <div class="manual-grid">
+          <article class="manual-card">
+            <div class="manual-badge">1</div>
+            <h3>Rotate Soundboard-Fret Blocks</h3>
+            <p>Each wooden bench block carries carved water channels, brass fret inlays, or gear shafts. Rotate pieces to connect <strong>Spring Wells</strong> to <strong>Upper Cisterns</strong>.</p>
+          </article>
+
+          <article class="manual-card">
+            <div class="manual-badge">2</div>
+            <h3>Couple Brass Gear Combinations</h3>
+            <p><strong>Archimedes Screw Lifts</strong> elevate water parcels to Upper Cisterns, but only turn when coupled to a golden <strong>Mainspring Drive</strong> via aligned brass shafts.</p>
+          </article>
+
+          <article class="manual-card">
+            <div class="manual-badge">3</div>
+            <h3>Harmonic Fret Resonance Locks</h3>
+            <p>Locked brass cistern gates open only when an adjacent <strong>Fret Resonator</strong> tile points its glowing pearl inlay pin toward the lock.</p>
+          </article>
+
+          <article class="manual-card">
+            <div class="manual-badge">4</div>
+            <h3>Release Parcels &amp; Clean Passes</h3>
+            <p>Press <strong>Space</strong> or click <strong>Release Parcel</strong> to send water through your network. Every parcel delivered cleanly extends the <strong>Countdown Timer</strong> and builds your combo!</p>
+          </article>
+
+          <article class="manual-card">
+            <div class="manual-badge">5</div>
+            <h3>Avoid Dissonant Tension Strings</h3>
+            <p>Crimson over-tensioned string blocks snap if water flows into them or leaks from an open edge. Dissonant spills lose the parcel and deduct timer seconds.</p>
+          </article>
+
+          <article class="manual-card">
+            <div class="manual-badge">6</div>
+            <h3>Mouse &amp; Keyboard Controls</h3>
+            <ul class="controls-list">
+              <li><strong>Left Click / E / R / Enter:</strong> Rotate clockwise 90°</li>
+              <li><strong>Right Click / Shift+Click / Q:</strong> Rotate counter-clockwise 90°</li>
+              <li><strong>Arrow Keys / WASD:</strong> Move bench cursor</li>
+              <li><strong>Space / Click Well:</strong> Release Water Parcel</li>
+              <li><strong>P / Esc:</strong> Pause &nbsp;|&nbsp; <strong>T:</strong> Restart Phase</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMEPLAY SCREEN -->
+    <section id="screen-game" class="screen" aria-label="Workshop Bench Gameplay">
+      <header class="hud-bar brass-frame-slim">
+        <div class="hud-left">
+          <button id="btn-pause" class="btn btn-wood btn-sm" title="Pause (P / Esc)">⏸ Pause</button>
+          <button id="btn-restart" class="btn btn-wood btn-sm" title="Restart Phase (T)">↺ Restart</button>
+          <div class="phase-badge">
+            <span class="phase-num" id="hud-phase-num">PHASE 1 / 20</span>
+            <span class="phase-title" id="hud-phase-title">First Fret &amp; Well</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="hud-stat timer-box" id="hud-timer-box">
+            <span class="stat-label">CLOCK</span>
+            <span class="stat-value" id="hud-timer">01:30</span>
+          </div>
+          <div class="hud-stat">
+            <span class="stat-label">CISTERNS</span>
+            <span class="stat-value" id="hud-cisterns">0 / 2</span>
+          </div>
+          <div class="hud-stat">
+            <span class="stat-label">SCORE</span>
+            <span class="stat-value" id="hud-score">0</span>
+          </div>
+          <div class="hud-stat streak-box">
+            <span class="stat-label">CLEAN PASSES</span>
+            <span class="stat-value" id="hud-streak">0</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-game-audio" class="btn btn-wood btn-sm" title="Toggle Audio">🔊</button>
+          <button id="btn-game-help" class="btn btn-wood btn-sm" title="Workshop Manual">?</button>
+        </div>
+      </header>
+
+      <main class="bench-stage">
+        <div class="canvas-wrapper brass-frame">
+          <canvas id="game-canvas" width="960" height="620" tabindex="0"></canvas>
+          <div id="floating-toasts" class="floating-toasts" aria-live="polite"></div>
+        </div>
+
+        <aside class="bench-sidebar brass-frame-slim">
+          <div class="sidebar-section">
+            <h3 class="sidebar-heading">Workshop Notes</h3>
+            <p id="hud-phase-hint" class="phase-hint-text"></p>
+          </div>
+
+          <div class="sidebar-section">
+            <h3 class="sidebar-heading">Hydraulic &amp; Gear Status</h3>
+            <div class="status-pills">
+              <div class="status-row">
+                <span>Gear Lifts Engaged</span>
+                <strong id="hud-lifts-status" class="status-val">0 / 0</strong>
+              </div>
+              <div class="status-row">
+                <span>Path Ready</span>
+                <strong id="hud-path-status" class="status-val">Checking…</strong>
+              </div>
+              <div class="status-row">
+                <span>Active Parcels</span>
+                <strong id="hud-active-parcels" class="status-val">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-section control-actions">
+            <button id="btn-release-parcel" class="btn btn-primary btn-release">
+              💧 Release Water Parcel
+              <span class="key-cap">SPACE</span>
+            </button>
+            <div class="rotate-mini-row">
+              <button id="btn-rot-ccw" class="btn btn-brass btn-sm" title="Rotate Counter-Clockwise (Q)">↺ Q</button>
+              <button id="btn-rot-cw" class="btn btn-brass btn-sm" title="Rotate Clockwise (E / R)">↻ E</button>
+            </div>
+          </div>
+
+          <div class="sidebar-section legend-section">
+            <h3 class="sidebar-heading">Quick Legend</h3>
+            <ul class="legend-list">
+              <li><span class="swatch swatch-water"></span> Connected Soundboard Channel</li>
+              <li><span class="swatch swatch-brass"></span> Engaged Brass Gear Shaft</li>
+              <li><span class="swatch swatch-lift"></span> Archimedes Screw Lifter</li>
+              <li><span class="swatch swatch-dissonant"></span> Dissonant String Block (Avoid!)</li>
+            </ul>
+          </div>
+        </aside>
+      </main>
+    </section>
+
+    <!-- OVERLAY: PAUSE -->
+    <div id="overlay-pause" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Game Paused">
+      <div class="modal-card brass-frame">
+        <p class="subtitle-tag">BENCH HALTED</p>
+        <h2>Workshop Paused</h2>
+        <p class="modal-desc">The mainspring is clamped. Take a moment to inspect the fret couplings.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn btn-primary">▶ Resume Bench</button>
+          <button id="btn-pause-restart" class="btn btn-brass">↺ Restart Phase</button>
+          <button id="btn-pause-levels" class="btn btn-wood">◈ Select Phase</button>
+          <button id="btn-pause-menu" class="btn btn-wood">⌂ Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- OVERLAY: LEVEL COMPLETE -->
+    <div id="overlay-complete" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Phase Complete">
+      <div class="modal-card brass-frame">
+        <p class="subtitle-tag" id="complete-tier-tag">RESONANCE ACHIEVED</p>
+        <h2 id="complete-title">Phase Complete!</h2>
+        <div class="stars-display" id="complete-stars" aria-label="Stars earned">★★★</div>
+
+        <div class="results-grid">
+          <div class="result-item">
+            <span>Phase Score</span>
+            <strong id="res-score">0</strong>
+          </div>
+          <div class="result-item">
+            <span>Time Remaining</span>
+            <strong id="res-time">0s</strong>
+          </div>
+          <div class="result-item">
+            <span>Clean Passes</span>
+            <strong id="res-clean">0</strong>
+          </div>
+          <div class="result-item">
+            <span>Rotations</span>
+            <strong id="res-moves">0</strong>
+          </div>
+        </div>
+
+        <p id="complete-message" class="modal-desc"></p>
+
+        <div class="modal-actions">
+          <button id="btn-next-level" class="btn btn-primary btn-lg">Next Phase →</button>
+          <div class="menu-secondary-row">
+            <button id="btn-complete-replay" class="btn btn-brass">↺ Replay</button>
+            <button id="btn-complete-levels" class="btn btn-wood">◈ 20 Phases</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OVERLAY: TIME EXPIRED / FAILED -->
+    <div id="overlay-gameover" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Timer Expired">
+      <div class="modal-card brass-frame">
+        <p class="subtitle-tag danger-tag">MAINSPRING UNWOUND</p>
+        <h2>Clock Expired</h2>
+        <p class="modal-desc">
+          The workshop timer ran out before all upper cisterns were filled. Clean passes extend the clock!
+        </p>
+        <div class="modal-actions">
+          <button id="btn-retry-level" class="btn btn-primary btn-lg">↺ Try Phase Again</button>
+          <div class="menu-secondary-row">
+            <button id="btn-fail-levels" class="btn btn-wood">◈ Select Phase</button>
+            <button id="btn-fail-menu" class="btn btn-wood">⌂ Main Menu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
